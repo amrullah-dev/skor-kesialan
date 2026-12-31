@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackIcon } from "@/components/icons";
-import { SizeControls, ThemeToggle } from "@/components/reader-controls";
+import { ReaderSettings } from "@/components/reader-controls";
 import { ReadingTracker } from "@/components/reading-tracker";
 import {
+  chapterTone,
   findChapter,
   publishedChapters,
   readScenes,
@@ -51,23 +52,22 @@ export default async function ChapterPage({ params }: Props) {
               <span className="font-normal max-sm:hidden">: {chapter.title}</span>
             </span>
           </Link>
-          <div className="flex shrink-0 items-center">
-            <SizeControls />
-            <ThemeToggle />
-          </div>
+          <ReaderSettings />
         </div>
         <ReadingTracker slug={chapter.slug} />
       </header>
 
-      <main className="mx-auto max-w-[38rem] px-5 pb-24">
-        <div className="pb-12 pt-14 sm:pt-20">
-          <h1 className="heading text-[2.75rem] sm:text-6xl">{chapter.title}</h1>
-          <p className="mt-5 text-muted">
-            Bab {chapter.number}, sekitar {readingMinutes(scenes)} menit baca
-          </p>
+      <main className="pb-16">
+        <div className={`${chapterTone(chapter)} px-5 py-12 sm:py-20`}>
+          <div className="mx-auto max-w-[36rem]">
+            <h1 className="heading text-[2.75rem] sm:text-6xl">{chapter.title}</h1>
+            <p className="mt-4 text-lg">
+              Bab {chapter.number}, sekitar {readingMinutes(scenes)} menit baca
+            </p>
+          </div>
         </div>
 
-        <article id="naskah" className="prose-novel">
+        <article id="naskah" className="prose-novel mx-auto max-w-[38rem] px-5 pt-12 sm:pt-16">
           {scenes.map((scene) => (
             <section key={scene.paragraphs[0].index}>
               {scene.paragraphs.map((paragraph) => (
@@ -85,18 +85,21 @@ export default async function ChapterPage({ params }: Props) {
           ))}
         </article>
 
-        <nav aria-label="Navigasi bab" className="mt-20">
+        <nav aria-label="Navigasi bab" className="mx-auto mt-16 max-w-[44rem] px-3 sm:px-5">
           {next ? (
-            <Link href={`/bab/${next.slug}`} className="next-chapter">
-              <span>Lanjut ke Bab {next.number}</span>
-              <span className="heading mt-1 block text-3xl">{next.title}</span>
+            <Link
+              href={`/bab/${next.slug}`}
+              className={`panel next-chapter block p-6 sm:p-8 ${chapterTone(next)}`}
+            >
+              <span className="text-lg">Lanjut ke Bab {next.number}</span>
+              <span className="heading mt-2 block text-3xl sm:text-4xl">{next.title}</span>
             </Link>
           ) : (
-            <p className="border-t border-rule pt-8 text-lg">
+            <p className="panel border-dashed p-6 text-lg text-muted sm:p-8">
               Bab {chapter.number + 1} masih ditulis.
             </p>
           )}
-          <div className="mt-6 flex flex-wrap justify-between gap-x-6">
+          <div className="mt-4 flex flex-wrap justify-between gap-x-6 px-1">
             {previous && (
               <Link className="link" href={`/bab/${previous.slug}`}>
                 Bab {previous.number}: {previous.title}

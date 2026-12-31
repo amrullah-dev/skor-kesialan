@@ -50,8 +50,8 @@ export function ReadProgress({ slug, paragraphs }: Omit<ChapterRef, "number">) {
   if (position === null) return null;
   const percent = Math.min(99, Math.round((position / paragraphs) * 100));
   return (
-    <span className="mt-3 flex items-center gap-3 text-base">
-      <span className="h-1.5 w-28 overflow-hidden rounded-full bg-rule" aria-hidden="true">
+    <span className="mt-auto flex items-center gap-3 pt-5">
+      <span className="h-1.5 w-28 overflow-hidden rounded-full bg-paper" aria-hidden="true">
         <span className="block h-full rounded-full bg-gum" style={{ width: `${percent}%` }} />
       </span>
       Sudah {percent}%

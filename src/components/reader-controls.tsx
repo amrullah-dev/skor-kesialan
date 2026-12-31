@@ -26,28 +26,64 @@ export function ThemeToggle() {
   );
 }
 
-export function SizeControls() {
+/** Satu tombol "Aa" berisi semua pengaturan baca, supaya header tetap tenang. */
+export function ReaderSettings() {
   const size = useSyncExternalStore(subscribe, getSize, () => DEFAULT_SIZE);
+  const theme = useSyncExternalStore(subscribe, getTheme, () => "light");
   return (
-    <div role="group" aria-label="Ukuran huruf" className="flex">
+    <>
       <button
         type="button"
-        className={`${buttonClass} text-sm`}
-        aria-label="Kecilkan huruf"
-        disabled={size <= 0}
-        onClick={() => setSize(size - 1)}
+        popoverTarget="pengaturan-baca"
+        aria-label="Pengaturan baca"
+        className={`${buttonClass} px-3 text-lg font-semibold`}
       >
-        A
+        Aa
       </button>
-      <button
-        type="button"
-        className={`${buttonClass} text-xl`}
-        aria-label="Besarkan huruf"
-        disabled={size >= MAX_SIZE}
-        onClick={() => setSize(size + 1)}
-      >
-        A
-      </button>
-    </div>
+      <div id="pengaturan-baca" popover="auto" className="settings">
+        <p id="label-ukuran">Ukuran huruf</p>
+        <div role="group" aria-labelledby="label-ukuran" className="mt-2 flex gap-2">
+          <button
+            type="button"
+            className="choice text-sm"
+            aria-label="Kecilkan huruf"
+            disabled={size <= 0}
+            onClick={() => setSize(size - 1)}
+          >
+            A
+          </button>
+          <button
+            type="button"
+            className="choice text-2xl"
+            aria-label="Besarkan huruf"
+            disabled={size >= MAX_SIZE}
+            onClick={() => setSize(size + 1)}
+          >
+            A
+          </button>
+        </div>
+        <p id="label-mode" className="mt-5">
+          Mode
+        </p>
+        <div role="group" aria-labelledby="label-mode" className="mt-2 flex gap-2">
+          <button
+            type="button"
+            className="choice"
+            aria-pressed={theme === "light"}
+            onClick={() => setTheme("light")}
+          >
+            <SunIcon /> Terang
+          </button>
+          <button
+            type="button"
+            className="choice"
+            aria-pressed={theme === "dark"}
+            onClick={() => setTheme("dark")}
+          >
+            <MoonIcon /> Gelap
+          </button>
+        </div>
+      </div>
+    </>
   );
 }
