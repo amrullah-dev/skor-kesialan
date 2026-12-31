@@ -61,7 +61,23 @@ export default async function HomePage() {
       </section>
 
       <div className="mx-auto max-w-6xl px-5 sm:px-10">
-        <section className="pt-14 lg:pt-20" aria-labelledby="daftar-bab">
+        <section
+          className="mt-14 grid gap-x-16 gap-y-8 lg:mt-20 lg:grid-cols-[2fr_5fr]"
+          aria-labelledby="buku-nara"
+        >
+          <div className="flex items-center gap-5 lg:flex-col lg:items-start">
+            <Portrait src={naraPonytail} alt="Nara berkuncir dengan wajah datar" size={148} />
+            <div>
+              <h2 id="buku-nara" className="font-hand text-3xl font-bold text-leather">
+                Buku cokelat Nara
+              </h2>
+              <p className="mt-2 text-lg">Isinya bukan puisi. Isinya Yuka.</p>
+            </div>
+          </div>
+          <ScoreLog />
+        </section>
+
+        <section className="mt-20 lg:mt-24" aria-labelledby="daftar-bab">
           <h2 id="daftar-bab" className="scroll-mt-6 font-hand text-3xl font-bold text-leather">
             Daftar bab
           </h2>
@@ -86,22 +102,6 @@ export default async function HomePage() {
             ))}
           </ol>
           <p className="mt-5">Bab {chapters.length + 1} masih ditulis.</p>
-        </section>
-
-        <section
-          className="mt-20 grid gap-x-16 gap-y-8 lg:mt-28 lg:grid-cols-[2fr_5fr]"
-          aria-labelledby="buku-nara"
-        >
-          <div className="flex items-center gap-5 lg:flex-col lg:items-start">
-            <Portrait src={naraPonytail} alt="Nara berkuncir dengan wajah datar" size={148} />
-            <div>
-              <h2 id="buku-nara" className="font-hand text-3xl font-bold text-leather">
-                Buku cokelat Nara
-              </h2>
-              <p className="mt-2 text-lg">Isinya bukan puisi. Isinya Yuka.</p>
-            </div>
-          </div>
-          <ScoreLog />
         </section>
       </div>
     </main>
