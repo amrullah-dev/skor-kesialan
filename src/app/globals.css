@@ -144,9 +144,26 @@
     .leaf-art { padding: 0; }
     .leaf-portrait img { right: 2rem; width: min(21rem, 70%); }
 
-    /* Bayangan lipatan di tengah buku. */
-    .book-spread > .leaf:first-child { box-shadow: inset -3.5rem 0 3rem -2.5rem rgb(90 50 20 / 0.28); }
-    .book-spread > .leaf:last-child { box-shadow: inset 3.5rem 0 3rem -2.5rem rgb(90 50 20 / 0.28); }
+    /* Tiap halaman punya kertas sendiri, supaya buku bisa dibuka dari lipatannya. */
+    .book-spread { background: none; box-shadow: none; }
+
+    .book-spread > .leaf {
+      --stack:
+        0 3px 0 var(--edge), 0 6px 0 var(--edge-line),
+        0 9px 0 var(--edge), 0 12px 0 var(--edge-line),
+        0 30px 26px -14px rgb(30 12 4 / 0.5);
+      background: var(--paper);
+    }
+
+    .book-spread > .leaf:first-child {
+      border-radius: 0.4rem 0 0 0.4rem;
+      box-shadow: inset -3.5rem 0 3rem -2.5rem rgb(90 50 20 / 0.28), var(--stack);
+    }
+
+    .book-spread > .leaf:nth-child(2) {
+      border-radius: 0 0.4rem 0.4rem 0;
+      box-shadow: inset 3.5rem 0 3rem -2.5rem rgb(90 50 20 / 0.28), var(--stack);
+    }
   }
 
   .contents-row { display: block; padding-block: 1.25rem; }
@@ -321,16 +338,14 @@
   .crossed-out {
     text-decoration: none;
     background: linear-gradient(var(--leaf), var(--leaf)) no-repeat 0 55% / 100% 3px;
-    animation: cross-out 0.35s 0.9s ease-out backwards;
   }
 
   .rewritten {
     display: inline-block;
     text-decoration: none;
-    animation: rewrite 0.25s 1.4s ease-out backwards;
   }
 
-  /* Satu momen di beranda: Nara memberi skor, Yuka terlonjak. */
+  /* Geraknya diatur di src/lib/home-motion.ts. */
   .scene {
     aspect-ratio: 1963 / 1713;
     container-type: size;
@@ -339,33 +354,63 @@
   .nara-says {
     font-size: max(0.8rem, 3.9cqw);
     transform: rotate(-3deg);
-    animation: speak 0.3s 0.7s ease-out backwards;
   }
 
   .yuka-startled {
     transform-origin: 14% 100%;
-    animation: startle 0.55s 1.1s ease-out;
   }
 
-  @keyframes speak {
-    from { opacity: 0; transform: rotate(-3deg) scale(0.85); }
+  .falling-leaf {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+    will-change: transform;
   }
 
-  @keyframes startle {
-    25% { transform: translateY(-16px) rotate(2.5deg); }
-    50% { transform: translateY(0) rotate(-1deg); }
-    70% { transform: translateY(-4px) rotate(0.5deg); }
+  /* Sampul novel. Hanya ada saat atribut data-opening dipasang sebelum paint pertama. */
+  .book-cover { display: none; }
+
+  :root[data-opening] .book-opening {
+    position: relative;
+    perspective: 2200px;
   }
 
-  @keyframes cross-out {
-    from { background-size: 0 3px; }
+  :root[data-opening] .book-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    border-radius: 0.4rem;
+    background: #5c3019;
+    box-shadow: inset 0 0 0 0.6rem #5c3019, inset 0 0 0 0.72rem #a8774c;
+    color: #f4ebd9;
+    font-size: clamp(3rem, 7vw, 5rem);
+    text-align: center;
+    pointer-events: none;
+    transform-origin: left;
+    animation: open-cover 0.55s 0.55s cubic-bezier(0.6, 0, 0.9, 0.5) both;
   }
 
-  @keyframes rewrite {
-    from { opacity: 0; transform: rotate(-8deg) scale(1.3); }
+  @media (min-width: 64rem) {
+    :root[data-opening] .book-cover { left: 50%; }
+
+    :root[data-opening] .leaf-title {
+      transform-origin: right;
+      animation: open-page 0.6s 1.1s cubic-bezier(0.1, 0.5, 0.4, 1) backwards;
+    }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .crossed-out, .rewritten, .nara-says, .yuka-startled { animation: none; }
+  @keyframes open-cover {
+    from { transform: none; }
+    99% { visibility: visible; }
+    to { transform: rotateY(-90deg); visibility: hidden; }
+  }
+
+  @keyframes open-page {
+    from { transform: rotateY(90deg); }
   }
 }

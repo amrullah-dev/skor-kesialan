@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import naraPonytail from "@/assets/nara-ponytail.webp";
 import { MeetingScene } from "@/components/meeting-scene";
-import { ThemeToggle } from "@/components/reader-controls";
+import { MotionToggle, ThemeToggle } from "@/components/reader-controls";
 import { ReadProgress, StartReading } from "@/components/reading-progress";
 import { ScoreLog } from "@/components/score-log";
 import {
@@ -30,7 +30,7 @@ export default async function HomePage() {
 
   return (
     <main className="desk">
-      <section className="book book-spread book-lit">
+      <section className="book book-spread book-lit book-opening">
         <div className="leaf leaf-title">
           <h1 className="title-hand text-[clamp(3.5rem,15vw,5.5rem)] text-leather lg:text-[clamp(3.5rem,6.8vw,5.5rem)]">
             Skor <br />
@@ -49,23 +49,31 @@ export default async function HomePage() {
               Daftar bab
             </a>
           </div>
-          <div className="absolute right-3 top-3 lg:left-3 lg:right-auto">
+          <div className="absolute right-3 top-3 flex lg:left-1 lg:right-auto lg:flex-col">
             <ThemeToggle />
+            <MotionToggle />
           </div>
         </div>
         {/* Di layar sempit adegan tampil di atas judul. */}
         <div className="leaf leaf-art max-lg:order-first">
           <MeetingScene />
         </div>
+        <div data-part="cover" className="book-cover" aria-hidden="true">
+          <span className="title-hand">
+            Skor <br />
+            Kesialan
+          </span>
+        </div>
       </section>
 
       <section className="book book-spread book-lit" aria-labelledby="buku-nara">
-        <div className="leaf leaf-portrait">
+        <div data-part="portrait-frame" className="leaf leaf-portrait">
           <h2 id="buku-nara" className="leaf-heading">
             Buku cokelat Nara
           </h2>
           <p className="mt-3 text-lg">Isinya bukan puisi. Isinya Yuka.</p>
           <Image
+            data-part="portrait"
             src={naraPonytail}
             alt="Nara berkuncir dengan wajah datar"
             sizes="(min-width: 1024px) 336px, 176px"

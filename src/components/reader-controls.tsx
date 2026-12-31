@@ -1,12 +1,14 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { MoonIcon, SunIcon } from "@/components/icons";
+import { LeafIcon, MoonIcon, SunIcon } from "@/components/icons";
 import {
   DEFAULT_SIZE,
   MAX_SIZE,
+  getMotion,
   getSize,
   getTheme,
+  setMotion,
   setSize,
   setTheme,
   subscribe,
@@ -22,6 +24,17 @@ export function ThemeToggle() {
     <button type="button" className={buttonClass} onClick={() => setTheme(next)}>
       {next === "dark" ? <MoonIcon /> : <SunIcon />}
       <span className="sr-only">{next === "dark" ? "Mode gelap" : "Mode terang"}</span>
+    </button>
+  );
+}
+
+export function MotionToggle() {
+  const enabled = useSyncExternalStore(subscribe, getMotion, () => false);
+  const label = enabled ? "Matikan animasi" : "Nyalakan animasi";
+  return (
+    <button type="button" className={buttonClass} title={label} onClick={() => setMotion(!enabled)}>
+      <LeafIcon crossed={!enabled} />
+      <span className="sr-only">{label}</span>
     </button>
   );
 }

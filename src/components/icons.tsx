@@ -27,6 +27,16 @@ export function SunIcon() {
   );
 }
 
+/** Daun ketapang. Dicoret saat animasi mati. */
+export function LeafIcon({ crossed }: { crossed: boolean }) {
+  return (
+    <svg {...base}>
+      <path d="M5 19c0-9 4.5-14 14.5-14.5C20 14 15 19 9 18.5M5 19c2-4.5 5-7.5 9-9.5" />
+      {crossed && <path d="m4 4 16 16" />}
+    </svg>
+  );
+}
+
 export function BackIcon() {
   return (
     <svg {...base}>
