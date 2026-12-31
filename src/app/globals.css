@@ -73,6 +73,8 @@
     display: grid;
     min-height: 100dvh;
     gap: 2rem;
+    /* Gerak yang membesar sesaat tidak boleh memunculkan scroll ke samping. */
+    overflow-x: clip;
     padding: 0.75rem 0.75rem 3rem;
     background: var(--desk);
   }
@@ -125,14 +127,20 @@
 
   .leaf-portrait img {
     position: absolute;
-    right: 0;
+    left: 1.25rem;
     bottom: 0;
     width: 11rem;
     height: auto;
   }
 
+  /* Saat bersusun, Nara bersandar di garis pertama catatannya. */
+  @media (max-width: 63.99rem) {
+    .leaf-portrait + .leaf { padding-top: 0; }
+  }
+
   @media (min-width: 40rem) {
     .leaf { padding-inline: 2.5rem; }
+    .leaf-portrait img { left: 2.5rem; }
     .leaf-art { padding: 0; }
   }
 
@@ -142,7 +150,7 @@
     .leaf { padding: 3.5rem clamp(2.5rem, 5vw, 4rem); }
     .leaf-title { display: flex; flex-direction: column; justify-content: center; padding-block: 2rem; }
     .leaf-art { padding: 0; }
-    .leaf-portrait img { right: 2rem; width: min(21rem, 70%); }
+    .leaf-portrait img { left: clamp(2.5rem, 5vw, 4rem); width: min(21rem, 70%); }
 
     /* Tiap halaman punya kertas sendiri, supaya buku bisa dibuka dari lipatannya. */
     .book-spread { background: none; box-shadow: none; }
