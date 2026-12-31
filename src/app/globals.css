@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #fbf7ee;
+  --ink: #2b2523;
+  --leather: #7a4526;
+  --rule: #dccdb4;
+  --gum: #f277a8;
+  --leaf: #b8382f;
+  /* Lembar karakter: tetap terang di kedua mode. */
+  --sheet: #f4ebd9;
+  --sheet-line: #e3d4bb;
+  --sheet-ink: #2b2523;
+  --sheet-leather: #6f3d20;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #241d1a;
+  --ink: #eadfcd;
+  --leather: #e0b184;
+  --rule: #4d3f36;
+  --leaf: #e0766c;
+  --sheet: #cbb994;
+  --sheet-line: #bca983;
+  --sheet-leather: #5c3019;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-leather: var(--leather);
+  --color-rule: var(--rule);
+  --color-gum: var(--gum);
+  --color-leaf: var(--leaf);
+  --font-serif: var(--font-literata), Georgia, serif;
+  --font-hand: var(--font-shantell), "Comic Sans MS", cursive;
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-literata), Georgia, serif;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--gum);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .title-hand {
+    font-family: var(--font-shantell), "Comic Sans MS", cursive;
+    font-weight: 800;
+    font-variation-settings: "BNCE" 18, "INFM" 60;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* Warna kulit buku di dalam lembar ikut lembar, bukan ikut tema halaman. */
+  .sheet {
+    --leather: var(--sheet-leather);
+    color: var(--sheet-ink);
+    background-color: var(--sheet);
+  }
+
+  .sheet-grid {
+    background-image:
+      linear-gradient(var(--sheet-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--sheet-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center bottom;
+  }
+
+  .link {
+    color: var(--leather);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .prose-novel {
+    --reader-size: 1.1875rem;
+    font-size: var(--reader-size);
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+
+  .prose-novel p {
+    scroll-margin-top: 6rem;
+  }
+
+  .prose-novel p + p {
+    margin-top: 0.95em;
+  }
+
+  .prose-novel section + section {
+    margin-top: 3em;
+  }
+
+  [data-size="0"] .prose-novel { --reader-size: 1.0625rem; }
+  [data-size="2"] .prose-novel { --reader-size: 1.3125rem; }
+  [data-size="3"] .prose-novel { --reader-size: 1.4375rem; }
+  [data-size="4"] .prose-novel { --reader-size: 1.625rem; }
+
+  .gum {
+    --progress: 0;
+    position: relative;
+    height: 3px;
+    background: var(--rule);
+  }
+
+  .gum::before,
+  .gum::after {
+    content: "";
+    position: absolute;
+    background: var(--gum);
+  }
+
+  .gum::before {
+    inset: 0;
+    transform: scaleX(var(--progress));
+    transform-origin: left;
+  }
+
+  .gum::after {
+    top: -4px;
+    left: calc(var(--progress) * (100% - 16px));
+    width: 16px;
+    height: 11px;
+    border-radius: 55% 45% 60% 40%;
+  }
+
+  .crossed-out {
+    text-decoration: none;
+    background: linear-gradient(var(--leaf), var(--leaf)) no-repeat 0 55% / 100% 3px;
+    animation: cross-out 0.35s 0.9s ease-out backwards;
+  }
+
+  .rewritten {
+    display: inline-block;
+    text-decoration: none;
+    animation: rewrite 0.25s 1.4s ease-out backwards;
+  }
+
+  /* Satu momen di beranda: Nara memberi skor, Yuka terlonjak. */
+  .scene {
+    aspect-ratio: 1963 / 1713;
+    container-type: size;
+  }
+
+  .nara-says {
+    font-size: max(0.875rem, 3.9cqw);
+    transform: rotate(-3deg);
+    animation: speak 0.3s 0.7s ease-out backwards;
+  }
+
+  .yuka-startled {
+    transform-origin: 14% 100%;
+    animation: startle 0.55s 1.1s ease-out;
+  }
+
+  @keyframes speak {
+    from { opacity: 0; transform: rotate(-3deg) scale(0.85); }
+  }
+
+  @keyframes startle {
+    25% { transform: translateY(-16px) rotate(2.5deg); }
+    50% { transform: translateY(0) rotate(-1deg); }
+    70% { transform: translateY(-4px) rotate(0.5deg); }
+  }
+
+  @keyframes cross-out {
+    from { background-size: 0 3px; }
+  }
+
+  @keyframes rewrite {
+    from { opacity: 0; transform: rotate(-8deg) scale(1.3); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .crossed-out, .rewritten, .nara-says, .yuka-startled { animation: none; }
+  }
+}
