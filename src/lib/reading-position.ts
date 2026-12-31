@@ -1,5 +1,8 @@
 import { readStorage, writeStorage } from "./storage";
 
+/** Sebelum paragraf ini pembaca dianggap baru membuka bab, bukan sudah lanjut membaca. */
+export const MIN_PARAGRAPH = 8;
+
 const keyFor = (slug: string) => `position:${slug}`;
 
 /** Posisi disimpan sebagai nomor paragraf, jadi tetap tepat walau ukuran huruf berubah. */

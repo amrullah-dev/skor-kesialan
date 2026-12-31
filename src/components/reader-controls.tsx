@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { MoonIcon, SunIcon } from "@/components/icons";
 import {
   DEFAULT_SIZE,
   MAX_SIZE,
@@ -12,15 +13,15 @@ import {
 } from "@/lib/preferences";
 
 const buttonClass =
-  "h-11 min-w-11 cursor-pointer rounded-md px-2 text-leather hover:bg-rule/50 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent";
+  "inline-flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-full hover:bg-ink/10 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent";
 
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getTheme, () => "light");
   const next = theme === "dark" ? "light" : "dark";
   return (
     <button type="button" className={buttonClass} onClick={() => setTheme(next)}>
-      {next === "dark" ? "Gelap" : "Terang"}
-      <span className="sr-only">, ganti mode tampilan</span>
+      {next === "dark" ? <MoonIcon /> : <SunIcon />}
+      <span className="sr-only">{next === "dark" ? "Mode gelap" : "Mode terang"}</span>
     </button>
   );
 }

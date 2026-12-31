@@ -25,3 +25,12 @@ export function readingMinutes(scenes: Scene[]): number {
     .reduce((total, span) => total + span.text.split(/\s+/).filter(Boolean).length, 0);
   return Math.max(1, Math.round(words / 200));
 }
+
+export function countParagraphs(scenes: Scene[]): number {
+  return scenes.reduce((total, scene) => total + scene.paragraphs.length, 0);
+}
+
+/** Paragraf pertama bab, dipakai sebagai cuplikan di daftar bab. */
+export function openingLine(scenes: Scene[]): string {
+  return scenes[0].paragraphs[0].spans.map((span) => span.text).join("");
+}

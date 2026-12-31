@@ -1,39 +1,42 @@
 @import "tailwindcss";
 
+/* Warna diambil dari ilustrasi: langit sore, rumput, daun ketapang, dan permen karet. */
 :root {
-  --paper: #fbf7ee;
-  --ink: #2b2523;
-  --leather: #7a4526;
-  --rule: #dccdb4;
+  --paper: #fbfcf8;
+  --ink: #22302a;
+  --muted: #5a6a61;
+  --leaf: #2c5a3e;
+  --rule: #d8e1d3;
   --gum: #f277a8;
-  --leaf: #b8382f;
-  /* Lembar karakter: tetap terang di kedua mode. */
-  --sheet: #f4ebd9;
-  --sheet-line: #e3d4bb;
-  --sheet-ink: #2b2523;
-  --sheet-leather: #6f3d20;
+  --sky: #d8e9e6;
+  --ground: #b5cd9f;
+  --meadow: #e6efdc;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --paper: #241d1a;
-  --ink: #eadfcd;
-  --leather: #e0b184;
-  --rule: #4d3f36;
-  --leaf: #e0766c;
-  --sheet: #cbb994;
-  --sheet-line: #bca983;
-  --sheet-leather: #5c3019;
+  --paper: #161f1b;
+  --ink: #dde5da;
+  --muted: #9dada2;
+  --leaf: #a8d0ab;
+  --rule: #31403a;
+  --sky: #a3bfbd;
+  --ground: #7f9b70;
+  --meadow: #1f2c25;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-leather: var(--leather);
+  --color-muted: var(--muted);
+  --color-leaf: var(--leaf);
   --color-rule: var(--rule);
   --color-gum: var(--gum);
-  --color-leaf: var(--leaf);
+  --color-meadow: var(--meadow);
+  /* Buku Nara tetap terang di kedua mode. */
+  --color-page-rule: #e2d5bd;
+  --color-margin: #d98a83;
   --font-serif: var(--font-literata), Georgia, serif;
   --font-hand: var(--font-shantell), "Comic Sans MS", cursive;
 }
@@ -52,34 +55,162 @@
 }
 
 @layer components {
+  /* Tulisan tangan hanya untuk yang ditulis Nara: judul bukunya, catatannya, dan ucapannya. */
   .title-hand {
     font-family: var(--font-shantell), "Comic Sans MS", cursive;
+    font-size: clamp(3.5rem, 16vw, 5.5rem);
     font-weight: 800;
     font-variation-settings: "BNCE" 18, "INFM" 60;
     line-height: 0.95;
     letter-spacing: -0.02em;
+    color: var(--leaf);
+  }
+
+  .heading {
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--leaf);
     text-wrap: balance;
   }
 
-  /* Warna kulit buku di dalam lembar ikut lembar, bukan ikut tema halaman. */
-  .sheet {
-    --leather: var(--sheet-leather);
-    color: var(--sheet-ink);
-    background-color: var(--sheet);
-  }
-
-  .sheet-grid {
-    background-image:
-      linear-gradient(var(--sheet-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--sheet-line) 1px, transparent 1px);
-    background-size: 32px 32px;
-    background-position: center bottom;
-  }
-
   .link {
-    color: var(--leather);
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--leaf);
+    font-weight: 600;
     text-decoration: underline;
-    text-underline-offset: 0.25em;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 1px;
+  }
+
+  .link:hover { text-decoration-thickness: 3px; }
+
+  .button {
+    display: inline-flex;
+    min-height: 3.5rem;
+    align-items: center;
+    border-radius: 999px;
+    padding-inline: 1.9rem;
+    background: var(--gum);
+    color: #2c1220;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .button:hover { background: #f893bb; }
+
+  .hero { position: relative; }
+
+  .landscape {
+    background: linear-gradient(var(--sky) 86%, var(--ground) 86%);
+    color: #22302a;
+  }
+
+  .hero-text { padding: 1.5rem 1.25rem 0; }
+
+  .hero-theme {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+    border-radius: 999px;
+    background: var(--paper);
+  }
+
+  @media (min-width: 40rem) {
+    .hero-text { padding: 2rem 2.5rem 0; }
+  }
+
+  @media (min-width: 80rem) {
+    .hero {
+      display: flex;
+      min-height: 39rem;
+      align-items: flex-start;
+    }
+
+    .landscape {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    /* Teks ini selalu di atas langit, jadi warnanya ikut langit di kedua mode. */
+    .hero-text {
+      --leaf: #1f4a30;
+      position: relative;
+      width: 100%;
+      max-width: 69rem;
+      margin-inline: auto;
+      padding: 4rem 2.5rem 0;
+      color: #1b2822;
+    }
+
+    .hero-text > * { max-width: 28rem; }
+    .hero-theme { right: auto; left: 1.25rem; top: 0.75rem; }
+  }
+
+  .chapter-row {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    align-items: baseline;
+    column-gap: 1rem;
+    row-gap: 0.5rem;
+    padding-block: 1.75rem;
+  }
+
+  @media (min-width: 40rem) {
+    .chapter-row { grid-template-columns: 5rem 1fr auto; }
+  }
+
+  .chapter-number {
+    color: var(--leaf);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .chapter-title {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .chapter-row:hover .chapter-title {
+    text-decoration: underline;
+    text-decoration-color: var(--gum);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Buku terbuka: sampul kulit di luar, lembar krem di dalam. */
+  .notebook {
+    border-radius: 0.5rem 1rem 1rem 0.5rem;
+    background: #6b4026;
+    padding: 0.5rem 0.5rem 0.5rem 0.875rem;
+    color: #5c3419;
+  }
+
+  @media (min-width: 40rem) {
+    .notebook { padding: 0.75rem 0.75rem 0.75rem 1.5rem; }
+  }
+
+  .notebook > table { background: #fdf6e6; }
+
+  .next-chapter {
+    display: block;
+    border-radius: 1rem;
+    background: var(--meadow);
+    padding: 1.75rem;
+  }
+
+  .next-chapter:hover .heading {
+    text-decoration: underline;
+    text-decoration-color: var(--gum);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
   }
 
   .prose-novel {
@@ -136,7 +267,7 @@
 
   .crossed-out {
     text-decoration: none;
-    background: linear-gradient(var(--leaf), var(--leaf)) no-repeat 0 55% / 100% 3px;
+    background: linear-gradient(#b8382f, #b8382f) no-repeat 0 55% / 100% 3px;
     animation: cross-out 0.35s 0.9s ease-out backwards;
   }
 

@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getPosition, paragraphId, savePosition } from "@/lib/reading-position";
+import { MIN_PARAGRAPH, getPosition, paragraphId, savePosition } from "@/lib/reading-position";
 
 const HEADER_OFFSET = 80;
-/** Sebelum paragraf ini pembaca dianggap baru membuka bab, bukan sudah lanjut membaca. */
-const MIN_PARAGRAPH = 8;
 
 /** Garis permen karet di bawah header: melar sesuai kemajuan baca, sekaligus menyimpan posisi. */
 export function ReadingTracker({ slug }: { slug: string }) {
@@ -66,7 +64,7 @@ export function ReadingTracker({ slug }: { slug: string }) {
     <>
       <div ref={gumRef} className="gum" aria-hidden="true" />
       {resumeAt !== null && (
-        <div className="fixed inset-x-4 bottom-4 z-20 mx-auto flex max-w-sm items-center justify-between gap-2 rounded-lg bg-leather p-2 pl-4 text-paper">
+        <div className="fixed inset-x-4 bottom-4 z-20 mx-auto flex max-w-sm items-center justify-between gap-2 rounded-full bg-ink p-1.5 pl-6 text-paper">
           <a
             href={`#${paragraphId(resumeAt)}`}
             className="flex min-h-11 flex-1 items-center font-semibold underline underline-offset-4"
@@ -76,7 +74,7 @@ export function ReadingTracker({ slug }: { slug: string }) {
           </a>
           <button
             type="button"
-            className="min-h-11 cursor-pointer px-3"
+            className="min-h-11 cursor-pointer rounded-full px-4"
             onClick={closeOffer}
           >
             Tutup
