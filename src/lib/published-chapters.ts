@@ -16,4 +16,11 @@ export const publishedChapters: readonly Chapter[] = [
     file: "bab-1.md",
     notionPageId: "446a0ef54acc81f685c9f6387944a143",
   },
+  {
+    number: 2,
+    slug: "tiga-puluh-tujuh-anak-tangga",
+    title: "Tiga Puluh Tujuh Anak Tangga",
+    file: "bab-2.md",
+    notionPageId: "446a0ef54acc81128cf0d0a6170ae370",
+  },
 ];
