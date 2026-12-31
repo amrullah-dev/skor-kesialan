@@ -13,7 +13,7 @@ import {
 } from "@/lib/preferences";
 
 const buttonClass =
-  "inline-flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-full hover:bg-ink/10 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent";
+  "inline-flex h-11 min-w-11 cursor-pointer items-center justify-center rounded-md text-leather hover:bg-leather/15 disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent";
 
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getTheme, () => "light");

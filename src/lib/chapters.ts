@@ -34,9 +34,3 @@ export function countParagraphs(scenes: Scene[]): number {
 export function openingLine(scenes: Scene[]): string {
   return scenes[0].paragraphs[0].spans.map((span) => span.text).join("");
 }
-
-/** Warna panel tiap bab, berulang setiap empat bab. */
-export function chapterTone(chapter: Chapter): string {
-  const tones = ["tone-0", "tone-1", "tone-2", "tone-3"] as const;
-  return tones[(chapter.number - 1) % tones.length];
-}

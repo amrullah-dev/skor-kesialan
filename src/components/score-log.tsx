@@ -17,7 +17,7 @@ const entries: readonly Entry[] = [
 
 export function ScoreLog() {
   return (
-    <table className="w-full border-collapse font-hand text-[1.0625rem] leading-snug sm:text-xl">
+    <table className="w-full border-collapse font-hand text-lg leading-snug text-leather sm:text-xl">
       <caption className="sr-only">Catatan Nara soal kesialan Yuka</caption>
       <thead className="sr-only">
         <tr>
@@ -28,12 +28,12 @@ export function ScoreLog() {
       </thead>
       <tbody>
         {entries.map((entry) => (
-          <tr key={entry.event} className="border-b border-page-rule last:border-b-0">
-            <td className="w-[4.25rem] border-r-2 border-r-margin py-3.5 pl-2.5 pr-1.5 align-top sm:w-28 sm:pl-5">
+          <tr key={entry.event} className="border-y border-rule">
+            <td className="w-16 border-r-2 border-r-leaf/60 py-3.5 pr-2 align-top sm:w-24">
               {entry.day}
             </td>
-            <td className="py-3.5 pl-3 pr-2 align-top sm:pl-4 sm:pr-3">{entry.event}</td>
-            <td className="w-10 whitespace-nowrap py-3.5 pr-3 text-right sm:pr-6 align-top text-2xl font-bold leading-none">
+            <td className="py-3.5 pl-4 pr-3 align-top">{entry.event}</td>
+            <td className="w-10 whitespace-nowrap py-3.5 text-right align-top text-2xl font-bold leading-none">
               {entry.corrected ? (
                 <>
                   <del className="crossed-out max-sm:mb-2 max-sm:ml-auto max-sm:block max-sm:w-fit">{entry.score}</del>{" "}

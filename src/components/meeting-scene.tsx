@@ -2,17 +2,17 @@ import Image from "next/image";
 import sceneNara from "@/assets/scene-nara.webp";
 import sceneYuka from "@/assets/scene-yuka.webp";
 
-const sizes = "(min-width: 1024px) 700px, (min-width: 640px) 760px, 100vw";
+const sizes = "(min-width: 1280px) 760px, (min-width: 640px) 640px, 100vw";
 
 /** Dua lapis dengan kanvas yang sama, supaya Yuka bisa bergerak sendiri. */
 export function MeetingScene() {
   return (
-    <div className="scene absolute bottom-0 right-0 h-full">
+    <div className="scene relative ml-auto w-full max-w-[40rem] xl:absolute xl:right-0 xl:top-0 xl:h-full xl:w-auto xl:max-w-none">
       <Image
         src={sceneNara}
         alt="Nara duduk di bangku bawah pohon ketapang, menulis di buku cokelatnya sambil melirik Yuka"
         sizes={sizes}
-        className="h-full w-full"
+        className="h-auto w-full xl:h-full xl:w-auto xl:max-w-none"
         preload
       />
       <Image
@@ -22,7 +22,7 @@ export function MeetingScene() {
         className="yuka-startled absolute inset-0 h-full w-full"
         preload
       />
-      <blockquote className="nara-says absolute left-[37%] top-[38%] whitespace-nowrap text-center font-hand leading-tight">
+      <blockquote className="nara-says absolute left-[37%] top-[38%] whitespace-nowrap text-center font-hand leading-tight text-leather">
         <p>“Telingamu</p>
         <p>
           merah. <strong>Lima.”</strong>

@@ -5,7 +5,6 @@ import { BackIcon } from "@/components/icons";
 import { ReaderSettings } from "@/components/reader-controls";
 import { ReadingTracker } from "@/components/reading-tracker";
 import {
-  chapterTone,
   findChapter,
   publishedChapters,
   readScenes,
@@ -40,10 +39,10 @@ export default async function ChapterPage({ params }: Props) {
   return (
     <>
       <header className="sticky top-0 z-10 bg-paper">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-2 py-1.5 sm:px-5">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-2 py-1.5 sm:px-5">
           <Link
             href="/#daftar-bab"
-            className="flex min-h-11 min-w-0 items-center gap-1 rounded-full pl-1 pr-4 hover:bg-ink/10"
+            className="flex min-h-11 min-w-0 items-center gap-1 rounded-md pl-1 pr-4 text-leather hover:bg-leather/15"
           >
             <BackIcon />
             <span className="sr-only">Kembali ke daftar bab. </span>
@@ -58,16 +57,14 @@ export default async function ChapterPage({ params }: Props) {
       </header>
 
       <main className="pb-16">
-        <div className={`${chapterTone(chapter)} px-5 py-12 sm:py-20`}>
-          <div className="mx-auto max-w-[36rem]">
-            <h1 className="heading text-[2.75rem] sm:text-6xl">{chapter.title}</h1>
-            <p className="mt-4 text-lg">
-              Bab {chapter.number}, sekitar {readingMinutes(scenes)} menit baca
-            </p>
-          </div>
+        <div className="mx-auto max-w-[38rem] px-5 pt-12 sm:pt-20">
+          <h1 className="title-hand text-5xl text-leather sm:text-6xl">{chapter.title}</h1>
+          <p className="mt-4">
+            Bab {chapter.number}, sekitar {readingMinutes(scenes)} menit baca
+          </p>
         </div>
 
-        <article id="naskah" className="prose-novel mx-auto max-w-[38rem] px-5 pt-12 sm:pt-16">
+        <article id="naskah" className="prose-novel mx-auto max-w-[38rem] px-5 pt-12">
           {scenes.map((scene) => (
             <section key={scene.paragraphs[0].index}>
               {scene.paragraphs.map((paragraph) => (
@@ -85,21 +82,20 @@ export default async function ChapterPage({ params }: Props) {
           ))}
         </article>
 
-        <nav aria-label="Navigasi bab" className="mx-auto mt-16 max-w-[44rem] px-3 sm:px-5">
+        <nav aria-label="Navigasi bab" className="mx-auto mt-16 max-w-[38rem] px-5">
           {next ? (
-            <Link
-              href={`/bab/${next.slug}`}
-              className={`panel next-chapter block p-6 sm:p-8 ${chapterTone(next)}`}
-            >
+            <Link href={`/bab/${next.slug}`} className="sheet sheet-grid next-chapter">
               <span className="text-lg">Lanjut ke Bab {next.number}</span>
-              <span className="heading mt-2 block text-3xl sm:text-4xl">{next.title}</span>
+              <span className="title-hand mt-2 block text-3xl text-leather sm:text-4xl">
+                {next.title}
+              </span>
             </Link>
           ) : (
-            <p className="panel border-dashed p-6 text-lg text-muted sm:p-8">
+            <p className="border-t border-rule pt-6 text-lg">
               Bab {chapter.number + 1} masih ditulis.
             </p>
           )}
-          <div className="mt-4 flex flex-wrap justify-between gap-x-6 px-1">
+          <div className="mt-4 flex flex-wrap justify-between gap-x-6">
             {previous && (
               <Link className="link" href={`/bab/${previous.slug}`}>
                 Bab {previous.number}: {previous.title}
