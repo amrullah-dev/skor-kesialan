@@ -12,6 +12,10 @@
   --sheet-line: #e3d4bb;
   --sheet-ink: #2b2523;
   --sheet-leather: #6f3d20;
+  /* Meja cokelat dan tumpukan kertas di bawah buku. */
+  --desk: #6f3d20;
+  --edge: #e9dcc3;
+  --edge-line: #cdbb9b;
   color-scheme: light;
 }
 
@@ -24,6 +28,9 @@
   --sheet: #cbb994;
   --sheet-line: #bca983;
   --sheet-leather: #5c3019;
+  --desk: #17110f;
+  --edge: #4d3f36;
+  --edge-line: #33291f;
   color-scheme: dark;
 }
 
@@ -59,6 +66,108 @@
     line-height: 0.95;
     letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+
+  /* Beranda: buku-buku terbuka di atas meja. */
+  .desk {
+    display: grid;
+    min-height: 100dvh;
+    gap: 2rem;
+    padding: 0.75rem 0.75rem 3rem;
+    background: var(--desk);
+  }
+
+  .book,
+  .reader-page {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow:
+      0 3px 0 var(--edge), 0 6px 0 var(--edge-line),
+      0 9px 0 var(--edge), 0 12px 0 var(--edge-line),
+      0 26px 30px rgb(30 12 4 / 0.45);
+  }
+
+  .book {
+    display: grid;
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    border-radius: 0.4rem;
+  }
+
+  /* Halaman bergambar tetap terang di mode gelap, supaya garis hitamnya terbaca. */
+  :root[data-theme="dark"] .book-lit {
+    --paper: var(--sheet);
+    --ink: var(--sheet-ink);
+    --leather: var(--sheet-leather);
+    --rule: var(--sheet-line);
+    --leaf: #9c2d25;
+    --edge: #b3a17c;
+    --edge-line: #8f7f5f;
+  }
+
+  .leaf {
+    position: relative;
+    min-width: 0;
+    padding: 2.25rem 1.25rem;
+  }
+
+  .leaf-heading {
+    font-family: var(--font-shantell), "Comic Sans MS", cursive;
+    font-size: clamp(1.875rem, 4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--leather);
+  }
+
+  .leaf-art { padding: 0; overflow: hidden; border-radius: 0.4rem; }
+  .leaf-portrait { min-height: 19.5rem; overflow: hidden; }
+
+  .leaf-portrait img {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 11rem;
+    height: auto;
+  }
+
+  @media (min-width: 40rem) {
+    .leaf { padding-inline: 2.5rem; }
+    .leaf-art { padding: 0; }
+  }
+
+  @media (min-width: 64rem) {
+    .desk { gap: 3.5rem; padding: 2rem 2rem 5rem; }
+    .book-spread { grid-template-columns: 1fr 1fr; }
+    .leaf { padding: 3.5rem clamp(2.5rem, 5vw, 4rem); }
+    .leaf-title { display: flex; flex-direction: column; justify-content: center; padding-block: 2rem; }
+    .leaf-art { padding: 0; }
+    .leaf-portrait img { right: 2rem; width: min(21rem, 70%); }
+
+    /* Bayangan lipatan di tengah buku. */
+    .book-spread > .leaf:first-child { box-shadow: inset -3.5rem 0 3rem -2.5rem rgb(90 50 20 / 0.28); }
+    .book-spread > .leaf:last-child { box-shadow: inset 3.5rem 0 3rem -2.5rem rgb(90 50 20 / 0.28); }
+  }
+
+  .contents-row { display: block; padding-block: 1.25rem; }
+
+  .contents-leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 2px dotted var(--leather);
+    opacity: 0.6;
+  }
+
+  /* Halaman baca: selembar halaman di atas meja, penuh di HP. */
+  .reader-page { min-height: 100dvh; padding-bottom: 4rem; }
+
+  @media (min-width: 52rem) {
+    .reader-desk { background: var(--desk); padding: 2rem 2rem 5rem; }
+    .reader-page { max-width: 48rem; margin-inline: auto; border-radius: 0.4rem; }
+  }
+
+  @media (max-width: 51.99rem) {
+    .reader-page { box-shadow: none; }
   }
 
   /* Warna kulit buku di dalam lembar ikut lembar, bukan ikut tema halaman. */
@@ -101,18 +210,6 @@
 
   .button:hover { background: #2b2523; }
 
-  .chapter-row {
-    display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    column-gap: 1rem;
-    row-gap: 0.5rem;
-    padding-block: 1.5rem;
-  }
-
-  @media (min-width: 40rem) {
-    .chapter-row { grid-template-columns: 4rem 1fr auto; }
-  }
-
   .chapter-title {
     display: block;
     font-size: 1.5rem;
@@ -121,7 +218,7 @@
     text-wrap: balance;
   }
 
-  .chapter-row:hover .chapter-title,
+  .contents-row:hover .chapter-title,
   .next-chapter:hover .title-hand {
     text-decoration: underline;
     text-decoration-color: var(--gum);
@@ -240,7 +337,7 @@
   }
 
   .nara-says {
-    font-size: max(0.875rem, 3.9cqw);
+    font-size: max(0.8rem, 3.9cqw);
     transform: rotate(-3deg);
     animation: speak 0.3s 0.7s ease-out backwards;
   }

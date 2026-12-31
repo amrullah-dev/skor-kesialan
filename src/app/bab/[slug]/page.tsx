@@ -56,56 +56,58 @@ export default async function ChapterPage({ params }: Props) {
         <ReadingTracker slug={chapter.slug} />
       </header>
 
-      <main className="pb-16">
-        <div className="mx-auto max-w-[38rem] px-5 pt-12 sm:pt-20">
-          <h1 className="title-hand text-5xl text-leather sm:text-6xl">{chapter.title}</h1>
-          <p className="mt-4">
-            Bab {chapter.number}, sekitar {readingMinutes(scenes)} menit baca
-          </p>
-        </div>
-
-        <article id="naskah" className="prose-novel mx-auto max-w-[38rem] px-5 pt-12">
-          {scenes.map((scene) => (
-            <section key={scene.paragraphs[0].index}>
-              {scene.paragraphs.map((paragraph) => (
-                <p
-                  key={paragraph.index}
-                  id={paragraphId(paragraph.index)}
-                  data-p={paragraph.index}
-                >
-                  {paragraph.spans.map((span, index) =>
-                    span.italic ? <em key={index}>{span.text}</em> : span.text,
-                  )}
-                </p>
-              ))}
-            </section>
-          ))}
-        </article>
-
-        <nav aria-label="Navigasi bab" className="mx-auto mt-16 max-w-[38rem] px-5">
-          {next ? (
-            <Link href={`/bab/${next.slug}`} className="sheet sheet-grid next-chapter">
-              <span className="text-lg">Lanjut ke Bab {next.number}</span>
-              <span className="title-hand mt-2 block text-3xl text-leather sm:text-4xl">
-                {next.title}
-              </span>
-            </Link>
-          ) : (
-            <p className="border-t border-rule pt-6 text-lg">
-              Bab {chapter.number + 1} masih ditulis.
+      <main className="reader-desk">
+        <div className="reader-page">
+          <div className="mx-auto max-w-[38rem] px-5 pt-12 sm:pt-16">
+            <h1 className="title-hand text-5xl text-leather sm:text-6xl">{chapter.title}</h1>
+            <p className="mt-4">
+              Bab {chapter.number}, sekitar {readingMinutes(scenes)} menit baca
             </p>
-          )}
-          <div className="mt-4 flex flex-wrap justify-between gap-x-6">
-            {previous && (
-              <Link className="link" href={`/bab/${previous.slug}`}>
-                Bab {previous.number}: {previous.title}
-              </Link>
-            )}
-            <Link className="link" href="/#daftar-bab">
-              Daftar bab
-            </Link>
           </div>
-        </nav>
+
+          <article id="naskah" className="prose-novel mx-auto max-w-[38rem] px-5 pt-12">
+            {scenes.map((scene) => (
+              <section key={scene.paragraphs[0].index}>
+                {scene.paragraphs.map((paragraph) => (
+                  <p
+                    key={paragraph.index}
+                    id={paragraphId(paragraph.index)}
+                    data-p={paragraph.index}
+                  >
+                    {paragraph.spans.map((span, index) =>
+                      span.italic ? <em key={index}>{span.text}</em> : span.text,
+                    )}
+                  </p>
+                ))}
+              </section>
+            ))}
+          </article>
+
+          <nav aria-label="Navigasi bab" className="mx-auto mt-16 max-w-[38rem] px-5">
+            {next ? (
+              <Link href={`/bab/${next.slug}`} className="sheet sheet-grid next-chapter">
+                <span className="text-lg">Lanjut ke Bab {next.number}</span>
+                <span className="title-hand mt-2 block text-3xl text-leather sm:text-4xl">
+                  {next.title}
+                </span>
+              </Link>
+            ) : (
+              <p className="border-t border-rule pt-6 text-lg">
+                Bab {chapter.number + 1} masih ditulis.
+              </p>
+            )}
+            <div className="mt-4 flex flex-wrap justify-between gap-x-6">
+              {previous && (
+                <Link className="link" href={`/bab/${previous.slug}`}>
+                  Bab {previous.number}: {previous.title}
+                </Link>
+              )}
+              <Link className="link" href="/#daftar-bab">
+                Daftar bab
+              </Link>
+            </div>
+          </nav>
+        </div>
       </main>
     </>
   );
