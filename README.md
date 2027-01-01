@@ -1,11 +1,65 @@
 # Skor Kesialan
 
-Prototipe website novel. Next.js App Router, semua halaman statis, tanpa database.
+Website novel romance komedi kampus tentang Yuka, si hopeless romantic, dan Nara, yang mencatat semua kesialannya. Gratis dibaca, tanpa akun.
+
+**Baca di sini: [skor-kesialan.vercel.app](https://skor-kesialan.vercel.app)**
+
+[![Beranda Skor Kesialan, berbentuk novel terbuka](docs/screenshots/beranda.webp)](https://skor-kesialan.vercel.app)
+
+## Halaman
+
+| Halaman | Link |
+|---|---|
+| Beranda | [https://skor-kesialan.vercel.app](https://skor-kesialan.vercel.app) |
+| Daftar bab | [https://skor-kesialan.vercel.app/#daftar-bab](https://skor-kesialan.vercel.app/#daftar-bab) |
+| Bab 1: Skor Kesialan | [https://skor-kesialan.vercel.app/bab/skor-kesialan](https://skor-kesialan.vercel.app/bab/skor-kesialan) |
+| Bab 2: Tiga Puluh Tujuh Anak Tangga | [https://skor-kesialan.vercel.app/bab/tiga-puluh-tujuh-anak-tangga](https://skor-kesialan.vercel.app/bab/tiga-puluh-tujuh-anak-tangga) |
+
+### Buku cokelat Nara
+
+Catatan kesialan Yuka, tertulis kata demi kata saat pembaca menggulir ke sana.
+
+[![Catatan Nara berisi hari, kejadian, dan skor](docs/screenshots/buku-nara.webp)](https://skor-kesialan.vercel.app)
+
+### Daftar bab
+
+[![Daftar bab bergaya daftar isi novel](docs/screenshots/daftar-bab.webp)](https://skor-kesialan.vercel.app/#daftar-bab)
+
+### Halaman baca
+
+Hanya tulisan novel, tanpa gambar dan tanpa animasi.
+
+[![Halaman baca Bab 1](docs/screenshots/baca.webp)](https://skor-kesialan.vercel.app/bab/skor-kesialan)
+
+### Mode gelap
+
+[![Beranda dalam mode gelap](docs/screenshots/beranda-gelap.webp)](https://skor-kesialan.vercel.app)
+
+### Di HP
+
+| Beranda | Halaman baca | Mode gelap |
+|---|---|---|
+| [![Beranda di HP](docs/screenshots/hp-beranda.webp)](https://skor-kesialan.vercel.app) | [![Halaman baca di HP](docs/screenshots/hp-baca.webp)](https://skor-kesialan.vercel.app/bab/skor-kesialan) | [![Halaman baca mode gelap di HP](docs/screenshots/hp-baca-gelap.webp)](https://skor-kesialan.vercel.app/bab/skor-kesialan) |
+
+## Fitur
+
+- **Lanjut baca:** posisi terakhir tersimpan di browser pembaca, sampai ke paragrafnya.
+- **Pengaturan baca:** lima ukuran huruf, mode terang dan gelap.
+- **Beranda yang hidup:** sampul terbuka, daun ketapang jatuh, Yuka dan pohonnya bisa diklik. Animasi bisa dimatikan, dan otomatis mati kalau perangkat pembaca meminta gerakan dikurangi.
+- **Naskah dari Notion:** bab ditulis di Notion, lalu disalin ke repo dengan satu perintah.
+
+## Menjalankan di komputer sendiri
+
+Butuh Node.js 24. Dibuat dengan Next.js App Router, TypeScript, dan Tailwind CSS. Semua halaman statis, tanpa database.
 
 ```
 npm install
 npm run dev
 ```
+
+Buka http://localhost:3000. Sebelum push, jalankan `npm run lint`, `npm test`, dan `npm run build`.
+
+Di Windows, masuk ke folder proyek dengan huruf besar-kecil yang sama persis dengan nama foldernya (`C:\Projects`, bukan `C:\projects`). Kalau berbeda, build gagal dengan error `useContext`.
 
 ## Sinkronisasi dari Notion
 
